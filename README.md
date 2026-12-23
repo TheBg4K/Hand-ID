@@ -2,17 +2,13 @@
 
 ### A Computer Vision–Powered Hand Biometric Identification System
 
-\<p align="center">
-&#x20; \<strong>See the hand. Understand its geometry. Recognize its patterns.\</strong>
-\</p>
+**See the hand. Understand its geometry. Recognize its patterns.**
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">
-&#x20; \<img src="[https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge\&logo=opencv\&logoColor=white)" alt="OpenCV">
-&#x20; \<img src="[https://img.shields.io/badge/MediaPipe-Hand%20Landmarks-4285F4?style=for-the-badge&logo=google&logoColor=white](https://img.shields.io/badge/MediaPipe-Hand%20Landmarks-4285F4?style=for-the-badge\&logo=google\&logoColor=white)" alt="MediaPipe">
-&#x20; \<img src="[https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white](https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge\&logo=qt\&logoColor=white)" alt="PySide6">
-&#x20; \<img src="[https://img.shields.io/badge/Storage-Encrypted-2EA44F?style=for-the-badge&logo=lock&logoColor=white](https://img.shields.io/badge/Storage-Encrypted-2EA44F?style=for-the-badge\&logo=lock\&logoColor=white)" alt="Encrypted Storage">
-\</p>
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Landmarks-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![PySide6](https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![Cryptography](https://img.shields.io/badge/Storage-Encrypted-2EA44F?style=for-the-badge&logo=lock&logoColor=white)
 
 ---
 
@@ -57,15 +53,11 @@ These landmarks provide the foundation for geometric analysis and visualization.
 
 The system works with both image-space and world-space landmark coordinates.
 
-This enables HandID to calculate relative proportions and construct a normalized representation of the hand.
-
 ### 3. 3D Hand Point Cloud
 
 One of HandID's most interesting features is its 3D hand representation.
 
 Using the detected landmarks, the application generates a point cloud through geometric interpolation along hand connections and selected triangular regions.
-
-The resulting representation contains hundreds of points derived from the original landmark structure.
 
 Features include:
 
@@ -75,13 +67,11 @@ Features include:
 - Duplicate-point removal.
 - Interactive point-cloud visualization.
 
-The point cloud provides a more detailed geometric representation than the original 21 landmarks alone.
-
 **Note:** These points are computationally interpolated from MediaPipe landmarks, not independently measured 3D surface scans.
 
 ### 4. Palm Texture Recognition
 
-HandID also explores texture-based biometric matching.
+HandID explores texture-based biometric matching.
 
 The palm image is geometrically aligned into a normalized 128 × 128 representation.
 
@@ -96,13 +86,9 @@ The processing pipeline includes:
 
 Multiple texture samples are collected during registration and subsequently used during identification.
 
-This approach allows the system to combine geometric information with visual palm characteristics.
-
 ### 5. Gesture-Based Liveness Challenges
 
 HandID includes an interactive gesture-based liveness stage.
-
-During identification and registration, users are prompted to perform different hand gestures.
 
 Supported challenges include:
 
@@ -114,15 +100,13 @@ Supported challenges include:
 
 The application evaluates the detected finger configuration against the expected gesture.
 
-This adds an interactive verification layer to the biometric workflow.
-
 **Important:** Gesture challenges are experimental and do not provide guaranteed protection against prerecorded videos, virtual cameras, or sophisticated presentation attacks.
 
 ### 6. Real-Time Biometric Scanning
 
 The camera pipeline continuously processes incoming frames and provides visual feedback.
 
-The application evaluates several environmental and tracking conditions, including:
+The application evaluates:
 
 - Lighting conditions.
 - Image sharpness.
@@ -155,14 +139,12 @@ No external biometric database or hosted recognition service is required by the 
 
 HandID uses PySide6 to provide a dedicated desktop experience.
 
-The interface includes:
-
-| Section  | Description                                            |
-| -------- | ------------------------------------------------------ |
-| Scanner  | Live camera feed and biometric scanning                |
+| Section | Description |
+|---|---|
+| Scanner | Live camera feed and biometric scanning |
 | Profiles | Registered identities and 3D point-cloud visualization |
-| History  | Previous registration and identification events        |
-| Settings | Camera selection and recognition configuration         |
+| History | Previous registration and identification events |
+| Settings | Camera selection and recognition configuration |
 
 The interface uses a dark visual theme, real-time indicators, animated scanning elements, and dedicated feedback components.
 
@@ -215,10 +197,10 @@ flowchart TD
 
 HandID combines two primary feature categories.
 
-| Feature       | Contribution |
-| ------------- | -----------: |
-| Hand geometry |          45% |
-| Palm texture  |          55% |
+| Feature | Contribution |
+|---|---:|
+| Hand geometry | 45% |
+| Palm texture | 55% |
 
 The geometric component evaluates normalized landmark distances and structural proportions.
 
@@ -236,16 +218,16 @@ A separate matching-margin condition is also applied to reduce ambiguous identif
 
 ## Technology Stack
 
-| Technology   | Purpose                                      |
-| ------------ | -------------------------------------------- |
-| Python       | Core application and biometric processing    |
-| OpenCV       | Image processing and camera operations       |
-| MediaPipe    | Real-time hand landmark detection            |
-| NumPy        | Numerical computation and geometric analysis |
-| PySide6      | Desktop GUI and application architecture     |
-| Qt Threads   | Asynchronous camera processing               |
-| Cryptography | Encrypted local biometric storage            |
-| Pytest       | Automated testing                            |
+| Technology | Purpose |
+|---|---|
+| Python | Core application and biometric processing |
+| OpenCV | Image processing and camera operations |
+| MediaPipe | Real-time hand landmark detection |
+| NumPy | Numerical computation and geometric analysis |
+| PySide6 | Desktop GUI and application architecture |
+| Qt Threads | Asynchronous camera processing |
+| Cryptography | Encrypted local biometric storage |
+| Pytest | Automated testing |
 
 ### External Model
 
@@ -326,8 +308,6 @@ cd HandID
 setup.bat
 ```
 
-This script creates a virtual environment, upgrades pip, and installs the required dependencies.
-
 **3. Launch HandID**
 
 ```bat
@@ -363,13 +343,13 @@ bash run.sh
 
 HandID provides configurable recognition and camera settings through its Settings interface.
 
-| Setting             |   Default | Description                         |
-| ------------------- | --------: | ----------------------------------- |
-| Camera index        |         0 | Select the camera device            |
-| Match threshold     |       60% | Minimum configured similarity score |
-| Liveness challenges |         4 | Number of gesture challenges        |
-| Challenge timeout   | 8 seconds | Configured challenge duration       |
-| Flip hand detection |  Disabled | Invert left/right classification    |
+| Setting | Default | Description |
+|---|---:|---|
+| Camera index | 0 | Select the camera device |
+| Match threshold | 60% | Minimum configured similarity score |
+| Liveness challenges | 4 | Number of gesture challenges |
+| Challenge timeout | 8 seconds | Configured challenge duration |
+| Flip hand detection | Disabled | Invert left/right classification |
 
 Settings are persisted locally in `data/settings.json`.
 
@@ -469,14 +449,12 @@ Please open an issue before making major architectural changes.
 
 ## References & Documentation
 
-HandID is built using several established computer vision and software development technologies.
-
-- [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker) — Hand landmark detection and world-coordinate tracking.
-- [OpenCV Documentation](https://docs.opencv.org/) — Image processing and computer vision.
-- [PySide6 Documentation](https://doc.qt.io/qtforpython-6/) — Qt-based Python desktop applications.
-- [NumPy Documentation](https://numpy.org/doc/) — Numerical computation.
-- [Python Cryptography Documentation](https://cryptography.io/en/latest/) — Fernet encryption and cryptographic primitives.
-- [Pytest Documentation](https://docs.pytest.org/) — Automated testing.
+- [MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
+- [OpenCV Documentation](https://docs.opencv.org/)
+- [PySide6 Documentation](https://doc.qt.io/qtforpython-6/)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [Python Cryptography Documentation](https://cryptography.io/en/latest/)
+- [Pytest Documentation](https://docs.pytest.org/)
 
 ---
 
@@ -488,4 +466,8 @@ Until a license is added, the project should be treated as copyrighted with all 
 
 ---
 
-\<p align="center">   \<strong>HandID\</strong>   \<br>   Exploring the intersection of biometrics, computer vision, and intelligent identification.   \<br>\<br>   Built with Python. Driven by curiosity. Designed for exploration. \</p>
+**HandID**
+
+*Exploring the intersection of biometrics, computer vision, and intelligent identification.*
+
+*Built with Python. Driven by curiosity. Designed for exploration.*
